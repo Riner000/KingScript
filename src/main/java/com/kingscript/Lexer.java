@@ -3,11 +3,6 @@ package com.kingscript;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Tách script thành token. Điểm đặc biệt: tên lệnh được phép chứa dấu gạch nối (tap-item, open-door),
- * dấu '-' chỉ nằm trong tên khi liền sau nó là một chữ cái. Vì vậy phép trừ giữa hai biến cần có dấu cách: {@code a - b}.
- * Số có thể kèm đơn vị thời gian: 500ms, 2s, 1m, 3t (tick = 50ms).
- */
 public final class Lexer {
 	public enum T { NUM, STR, IDENT, OP, NL, EOF }
 
@@ -21,7 +16,6 @@ public final class Lexer {
 		}
 	}
 
-	/** Ký tự thay cho "\{" trong chuỗi để parser không hiểu nhầm là nội suy. */
 	static final char ESC_BRACE = '\u0001';
 
 	private final String s;

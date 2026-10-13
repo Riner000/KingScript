@@ -2,7 +2,6 @@ package com.kingscript;
 
 import java.util.List;
 
-/** Cây cú pháp (AST). */
 public final class Node {
 	private Node() {
 	}
@@ -14,7 +13,6 @@ public final class Node {
 	public record Lit(Object value, int line) implements Expr {
 	}
 
-	/** Chuỗi có nội suy: mỗi phần là String hoặc Expr. */
 	public record Str(List<Object> parts, int line) implements Expr {
 	}
 
@@ -47,11 +45,9 @@ public final class Node {
 	public record Block(List<Stmt> body, int line) implements Stmt {
 	}
 
-	/** let x = e (khai báo ở scope hiện tại). */
 	public record Let(String name, Expr value, int line) implements Stmt {
 	}
 
-	/** x = e, x += e ... ; op là "=", "+", "-", "*", "/". */
 	public record Assign(String name, String op, Expr value, int line) implements Stmt {
 	}
 
@@ -91,7 +87,6 @@ public final class Node {
 	public record WaitUntil(Expr cond, Expr timeout, int line) implements Stmt {
 	}
 
-	/** start { ... } chạy trước script, end { ... } luôn chạy khi script kết thúc (xong, dừng hoặc lỗi). */
 	public record Hook(String kind, Block body, int line) implements Stmt {
 	}
 }

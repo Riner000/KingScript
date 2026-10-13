@@ -1,6 +1,5 @@
 package com.kingscript;
 
-/** Lỗi của script, luôn kèm số dòng để người dùng tìm ra chỗ sai. */
 public class KingException extends RuntimeException {
 	public final int line;
 

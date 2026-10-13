@@ -7,19 +7,6 @@ import com.kingscript.Node.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Cú pháp KingScript:
- * <pre>
- *   lệnh                    jump
- *   lệnh(đối số, ...)       chat("xin chào")
- *   lệnh đối số, ...        wait 2s        (không cần ngoặc nếu viết trên 1 dòng)
- *   let x = 5 / x += 1 / x++
- *   if ... { } else if ... { } else { }
- *   repeat 5 { } | repeat 5 as i { } | loop { } | while ... { } | for i in 1..10 { }
- *   func tên(a, b) { ... return x }
- *   wait-until điều_kiện [, timeout]
- * </pre>
- */
 public final class Parser {
 	private final List<Token> toks;
 	private int p;
@@ -48,8 +35,6 @@ public final class Parser {
 		}
 		return e;
 	}
-
-	// ------------------------------------------------------------ tiện ích token
 
 	private Token peek() {
 		return toks.get(p);
@@ -111,13 +96,10 @@ public final class Parser {
 		throw err("Mong đợi xuống dòng hoặc ';' sau câu lệnh, đang gặp " + describe(t) + ".");
 	}
 
-	/** Có còn đối số trên dòng này không (cho cú pháp không ngoặc). */
 	private boolean atArgsEnd() {
 		Token t = peek();
 		return t.type() == T.NL || t.type() == T.EOF || t.is(";") || t.is("}");
 	}
-
-	// ------------------------------------------------------------ câu lệnh
 
 	private Block block() {
 		skipNewlines();
@@ -241,7 +223,7 @@ public final class Parser {
 			default -> {
 			}
 		}
-		// gán: x = ..., x += ..., x++
+
 		Token after = toks.get(p + 1);
 		if (after.type() == T.OP) {
 			switch (after.text()) {
@@ -281,7 +263,6 @@ public final class Parser {
 		return new If(cond, then, other, line);
 	}
 
-	/** lệnh | lệnh(args) | lệnh arg, arg */
 	private Call commandCall() {
 		Token t = next();
 		List<Expr> args = new ArrayList<>();
@@ -304,8 +285,6 @@ public final class Parser {
 		}
 		return new Call(t.text(), args, t.line());
 	}
-
-	// ------------------------------------------------------------ biểu thức
 
 	public Expr expr() {
 		return or();
@@ -463,7 +442,6 @@ public final class Parser {
 		throw err("Biểu thức không hợp lệ, đang gặp " + describe(t) + ".");
 	}
 
-	/** Tách "xin chào {tên}" thành các phần chữ và biểu thức. */
 	private static Expr stringExpr(Token t) {
 		String s = t.text();
 		List<Object> parts = new ArrayList<>();

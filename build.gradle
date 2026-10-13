@@ -20,7 +20,6 @@ tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
 }
 
-// Test không cần thư viện ngoài: chạy thẳng class LangTest (xem src/test/java).
 tasks.register('langTest', JavaExec) {
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = 'LangTest'

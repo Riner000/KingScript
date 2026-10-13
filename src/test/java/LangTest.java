@@ -83,7 +83,7 @@ public class LangTest {
 		err("unit", "wait(5x)", "Đơn vị");
 		err("idx", "let l = [1]\nchat(l[5])", "ngoài danh sách");
 		err("recursion depth", "func f() { f() }\nf()", "Đệ quy");
-		// ngắt thread khi đang wait
+
 		Thread t = new Thread(() -> { try { run("loop { wait(10s) }"); } catch (Throwable e) { System.out.println("thread err " + e); } });
 		t.start();
 		try { Thread.sleep(150); } catch (InterruptedException e) { }

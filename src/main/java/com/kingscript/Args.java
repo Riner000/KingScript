@@ -2,7 +2,6 @@ package com.kingscript;
 
 import java.util.List;
 
-/** Đối số của một lệnh, kèm các hàm lấy giá trị có kiểm tra kiểu và báo lỗi theo dòng. */
 public final class Args {
 	private final List<Object> v;
 	private final Interpreter ip;
@@ -45,7 +44,7 @@ public final class Args {
 			try {
 				return Double.parseDouble(s.trim());
 			} catch (NumberFormatException ignored) {
-				// rơi xuống báo lỗi bên dưới
+
 			}
 		}
 		throw error("đối số " + (i + 1) + " phải là số, nhưng nhận được " + Interpreter.fmt(o) + ".");
@@ -83,7 +82,6 @@ public final class Args {
 		throw error("đối số " + (i + 1) + " phải là danh sách.");
 	}
 
-	/** Nối các đối số từ vị trí {@code from} thành một chuỗi, cách nhau 1 dấu cách. */
 	public String joined(int from) {
 		StringBuilder sb = new StringBuilder();
 		for (int i = from; i < v.size(); i++) {

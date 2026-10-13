@@ -4,13 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Lệnh nền tảng của ngôn ngữ: thời gian, toán, chuỗi, danh sách. Không phụ thuộc môi trường nào bên ngoài. */
 public final class CoreLib {
 	private CoreLib() {
 	}
 
 	public static void register(Registry r) {
-		// ---- thời gian / điều khiển
+
 		r.core("wait|delay|sleep", 1, 1, a -> {
 			a.ip().sleep((long) a.num(0));
 			return null;
@@ -34,7 +33,6 @@ public final class CoreLib {
 		r.query("time|now", 0, 0, a -> (double) System.currentTimeMillis());
 		r.query("elapsed", 0, 0, a -> (double) a.ip().elapsed());
 
-		// ---- toán
 		r.core("random", 0, 2, a -> {
 			if (a.size() == 0) {
 				return ThreadLocalRandom.current().nextDouble();
@@ -73,7 +71,6 @@ public final class CoreLib {
 			return m;
 		});
 
-		// ---- chuỗi
 		r.core("str", 1, 1, a -> a.str(0));
 		r.core("num", 1, 1, a -> a.num(0));
 		r.core("upper", 1, 1, a -> a.str(0).toUpperCase());
@@ -99,7 +96,6 @@ public final class CoreLib {
 			return sb.toString();
 		});
 
-		// ---- danh sách
 		r.core("len", 1, 1, a -> {
 			if (a.get(0) instanceof List<?> l) {
 				return (double) l.size();

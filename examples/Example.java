@@ -1,6 +1,5 @@
 import com.kingscript.*;
 
-/** Nhúng KingScript vào ứng dụng của bạn: đăng ký lệnh riêng rồi chạy script. */
 public class Example {
 	public static void main(String[] args) throws Exception {
 		Registry reg = KingScript.registry();

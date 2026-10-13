@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-/** Trình thông dịch KingScript (duyệt cây cú pháp). Chạy trên thread riêng, không phải thread game. */
 public final class Interpreter {
 	private static final int MAX_DEPTH = 200;
 
@@ -108,7 +107,6 @@ public final class Interpreter {
 		return System.currentTimeMillis() - startTime;
 	}
 
-	/** Thêm một "người canh": trả về lý do dừng (khác null) thì script dừng ngay. Kiểm tra mỗi ~100ms. */
 	public void addGuard(Supplier<String> g) {
 		guards.add(g);
 	}
@@ -148,15 +146,11 @@ public final class Interpreter {
 		}
 	}
 
-	// ------------------------------------------------------------ chạy
-
-	/** Kiểm tra trước khi chạy: lệnh có tồn tại không, đúng số đối số không. Ném KingException nếu sai. */
 	public void check(Block program) {
 		collectFuncs(program);
 		checkStmt(program);
 	}
 
-	/** Chạy chương trình: các khối start, rồi thân script, và luôn chạy các khối end + dọn dẹp (nhả phím). */
 	public void run(Block program) {
 		collectFuncs(program);
 		List<Hook> starts = new ArrayList<>();
@@ -173,7 +167,7 @@ public final class Interpreter {
 			}
 			execBlockIn(program, globals);
 		} catch (ReturnEx | BreakEx | ContinueEx ignored) {
-			// return/break rơi ra ngoài cùng: coi như kết thúc
+
 		} catch (RuntimeException e) {
 			pending = e;
 		}
@@ -184,7 +178,7 @@ public final class Interpreter {
 				execBlock(h.body(), globals);
 			}
 		} catch (ReturnEx | BreakEx | ContinueEx ignored) {
-			// bỏ qua
+
 		} catch (RuntimeException e) {
 			if (pending == null) {
 				pending = e;
@@ -200,7 +194,6 @@ public final class Interpreter {
 		}
 	}
 
-	/** Gom mọi func (kể cả khai báo lồng trong khối khác) để gọi được từ bất kỳ đâu, trước hay sau chỗ khai báo. */
 	private void collectFuncs(Stmt s) {
 		switch (s) {
 			case FuncDef f -> {
@@ -223,8 +216,6 @@ public final class Interpreter {
 			}
 		}
 	}
-
-	// ------------------------------------------------------------ kiểm tra tĩnh
 
 	private void checkStmt(Stmt s) {
 		switch (s) {
@@ -328,8 +319,6 @@ public final class Interpreter {
 		}
 	}
 
-	// ------------------------------------------------------------ thực thi
-
 	private void execBlockIn(Block b, Scope scope) {
 		for (Stmt s : b.body()) {
 			exec(s, scope);
@@ -396,24 +385,22 @@ public final class Interpreter {
 			case ExprStmt e -> eval(e.call(), sc);
 			case WaitUntil w -> waitUntil(w, sc);
 			case Hook h -> {
-				// chạy riêng ở run()
+
 			}
 		}
 	}
 
-	/** Chạy 1 vòng lặp; trả true nếu gặp break. */
 	private boolean iterate(Block body, Scope scope) {
 		try {
 			execBlockIn(body, scope);
 		} catch (BreakEx e) {
 			return true;
 		} catch (ContinueEx ignored) {
-			// sang vòng sau
+
 		}
 		return false;
 	}
 
-	/** Vòng lặp vô hạn mà không có lệnh chờ sẽ ăn hết CPU: nhường 1ms nếu vòng chạy quá nhanh. */
 	private void yieldIfFast(long t0) {
 		if (System.nanoTime() - t0 < 1_000_000L) {
 			sleep(1);
@@ -484,8 +471,6 @@ public final class Interpreter {
 		(where != null ? where : sc.root()).put(a.name(), val);
 	}
 
-	// ------------------------------------------------------------ biểu thức
-
 	private Object eval(Expr e, Scope sc) {
 		return switch (e) {
 			case Lit l -> l.value();
@@ -505,7 +490,7 @@ public final class Interpreter {
 				if (c != null && c.query() && c.min() == 0) {
 					yield call(v.name(), List.of(), v.line());
 				}
-				yield v.name(); // từ khóa trần: move(forward, 1s)
+				yield v.name();
 			}
 			case ListLit l -> {
 				List<Object> out = new ArrayList<>();
@@ -658,7 +643,7 @@ public final class Interpreter {
 			try {
 				return Double.parseDouble(s.trim());
 			} catch (NumberFormatException ignored) {
-				// báo lỗi bên dưới
+
 			}
 		}
 		throw new KingException(line, "Cần một con số, nhưng nhận được " + (o == null ? "null" : "\"" + fmt(o) + "\"") + ".");
@@ -708,8 +693,6 @@ public final class Interpreter {
 		}
 		return String.valueOf(o);
 	}
-
-	// ------------------------------------------------------------ gọi lệnh / hàm
 
 	private Object call(String name, List<Object> args, int line) {
 		checkStop();
