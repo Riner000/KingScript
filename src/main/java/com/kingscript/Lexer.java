@@ -56,7 +56,7 @@ public final class Lexer {
 				}
 				line++;
 				i++;
-			} else if (c == ' ' || c == '\t' || c == '\r') {
+			} else if (c == ' ' || c == '\t' || c == '\r' || c == '\uFEFF' || c == '\u00A0') {
 				i++;
 			} else if (c == '#' || (c == '/' && peek(1) == '/')) {
 				while (i < s.length() && s.charAt(i) != '\n') {

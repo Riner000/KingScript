@@ -71,6 +71,9 @@ public class LangTest {
 		eq("start end names still usable", "let start = 1\nchat(start)", "chat:1");
 		err("end runs on error", "end { chat(\"x\") }\nchat(1 / 0)", "Chia cho 0");
 		eq("guard", "guard-test\nloop { wait 20ms }", "STOPPED:guard hit");
+		eq("nested func hoisted", "if true { func g() { chat(\"g\") } }\ng()", "chat:g");
+		eq("func before decl", "f()\nfunc f() { chat(\"late\") }", "chat:late");
+		eq("BOM and nbsp", "\uFEFFchat(\"a\")\u00A0\nchat(\"b\")", "chat:a", "chat:b");
 		err("unknown cmd", "chaat(\"x\")", "Ý bạn là \"chat\"");
 		err("arity", "hop(1)", "cần 0 đối số");
 		err("line num", "hop\nhop\ntap-item()", "Dòng 3");

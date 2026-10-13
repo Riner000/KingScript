@@ -200,10 +200,26 @@ public final class Interpreter {
 		}
 	}
 
-	private void collectFuncs(Block b) {
-		for (Stmt s : b.body()) {
-			if (s instanceof FuncDef f) {
+	/** Gom mọi func (kể cả khai báo lồng trong khối khác) để gọi được từ bất kỳ đâu, trước hay sau chỗ khai báo. */
+	private void collectFuncs(Stmt s) {
+		switch (s) {
+			case FuncDef f -> {
 				funcs.put(f.name(), f);
+				collectFuncs(f.body());
+			}
+			case Block b -> b.body().forEach(this::collectFuncs);
+			case If i -> {
+				collectFuncs(i.then());
+				if (i.otherwise() != null) {
+					collectFuncs(i.otherwise());
+				}
+			}
+			case Repeat r -> collectFuncs(r.body());
+			case Loop l -> collectFuncs(l.body());
+			case While w -> collectFuncs(w.body());
+			case For f -> collectFuncs(f.body());
+			case Hook h -> collectFuncs(h.body());
+			default -> {
 			}
 		}
 	}
