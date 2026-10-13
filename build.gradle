@@ -1,0 +1,43 @@
+plugins {
+	id 'java-library'
+	id 'maven-publish'
+}
+
+group = 'com.kingscript'
+version = '1.0.0'
+
+repositories {
+	mavenCentral()
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+// Test không cần thư viện ngoài: chạy thẳng class LangTest (xem src/test/java).
+tasks.register('langTest', JavaExec) {
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'LangTest'
+	jvmArgs '-Dfile.encoding=UTF-8'
+}
+tasks.named('check') {
+	dependsOn 'langTest'
+}
+
+publishing {
+	publications {
+		maven(MavenPublication) {
+			from components.java
+			pom {
+				name = 'KingScript'
+				description = 'Ngôn ngữ script dạng lệnh-từ-khóa, nhúng được vào bất kỳ ứng dụng Java nào.'
+			}
+		}
+	}
+}
